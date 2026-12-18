@@ -65,6 +65,8 @@ while running:
     pygame.draw.rect(screen, COLOR_BAR, bot_rect)
     pygame.draw.circle(screen, COLOR_BAR, ball, BALL_SIZE)
 
+    fps = CONSOLAS_FONT.render(f"FPS: {clock.get_fps():.2f}", False, (255,255,255))
+    screen.blit(fps, (0, 0))
     placar = CONSOLAS_FONT.render(f"{player_points} : {bot_points}", False, (255,255,255))
     screen.blit(placar, ((WIDTH_S / 2) - (placar.get_width() / 2), 170))
 
@@ -128,11 +130,11 @@ while running:
                 player_rect.y += SPEED_BAR * dt
 
         # Bot Movement configuration
-        if bot_rect.top - 5 > ball.y:
+        if bot_rect.center[1] > ball.y:
             if bot_rect.top > 15:
                 bot_rect.y -= SPEED_BAR * dt
 
-        if bot_rect.bottom - 5 < ball.y:
+        if bot_rect.center[1] < ball.y:
             if bot_rect.bottom < HEIGHT_S - 15:
                 bot_rect.y += SPEED_BAR * dt
 
